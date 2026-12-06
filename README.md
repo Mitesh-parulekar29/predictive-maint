@@ -73,7 +73,7 @@ flowchart TB
 
 The frontend communicates with the backend over REST. The backend validates the submitted features, runs model inference, stores the prediction in MongoDB, and creates an alert when the configured risk category requires one.
 
-For the detailed component diagram, prediction sequence, data model, deployment view, and security notes, see [`docs/SYSTEM_DESIGN.md`](docs/SYSTEM_DESIGN.md).
+For the detailed component diagram, prediction sequence, data model, deployment view, and security notes, see [`SYSTEM_DESIGN.md`](/SYSTEM_DESIGN.md).
 
 ## Technology Stack
 
