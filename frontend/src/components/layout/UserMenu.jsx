@@ -15,6 +15,7 @@ export const UserMenu = () => {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
+  const [error, setError] = useState('');
   const ref = useRef(null);
 
   useEffect(() => {
@@ -57,9 +58,10 @@ export const UserMenu = () => {
             <button role="menuitem" type="button" className={itemClass} data-testid="menu-profile-btn" onClick={() => { setOpen(false); navigate('/settings'); }}>
               <UserRound className="h-4 w-4 text-ink-soft" aria-hidden="true" /> Profile
             </button>
-            <button role="menuitem" type="button" className={itemClass} data-testid="menu-logout-btn" onClick={() => { setOpen(false); logout(); }}>
+            <button role="menuitem" type="button" className={itemClass} data-testid="menu-logout-btn" onClick={() => logout().catch(() => setError('Logout failed. Check your connection and try again.'))}>
               <LogOut className="h-4 w-4 text-ink-soft" aria-hidden="true" /> Logout
             </button>
+            {error && <p role="alert" className="px-3 pb-1.5 pt-1 text-xs font-medium text-critical" data-testid="logout-error">{error}</p>}
           </div>
         </div>
       )}

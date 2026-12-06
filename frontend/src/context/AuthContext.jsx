@@ -34,11 +34,8 @@ export function AuthProvider({ children }) {
   }, []);
 
   const logout = useCallback(async () => {
-    try {
-      await authService.logout();
-    } finally {
-      clear();
-    }
+    await authService.logout();
+    clear();
   }, [clear]);
 
   const value = useMemo(

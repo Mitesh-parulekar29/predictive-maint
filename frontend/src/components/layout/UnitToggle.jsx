@@ -6,8 +6,9 @@ const OPTIONS = [
 ];
 
 export const UnitToggle = () => {
-  const { unit, setUnit, saving, ready } = useUnits();
+  const { unit, setUnit, saving, ready, error } = useUnits();
   return (
+    <div className="relative">
     <div
       role="radiogroup"
       aria-label="Temperature unit"
@@ -31,6 +32,12 @@ export const UnitToggle = () => {
           {o.label}
         </button>
       ))}
+    </div>
+    {error && (
+      <p role="alert" data-testid="unit-toggle-error" className="absolute right-0 top-10 w-56 rounded-lg border border-critical/20 bg-critical-soft px-3 py-2 text-xs font-medium text-critical shadow-pop">
+        {error}
+      </p>
+    )}
     </div>
   );
 };

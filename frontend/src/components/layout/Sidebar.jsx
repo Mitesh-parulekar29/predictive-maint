@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import { Activity, FileBarChart, History, LayoutDashboard, Settings, Users, X } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
@@ -29,6 +30,14 @@ const Brand = () => (
 export const Sidebar = ({ open, onClose }) => {
   const { isAdmin } = useAuth();
   const items = isAdmin ? [...NAV, ...ADMIN_NAV] : NAV;
+  const [isDesktop, setIsDesktop] = useState(() => window.matchMedia('(min-width: 1024px)').matches);
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const onChange = (e) => setIsDesktop(e.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+  const hidden = !isDesktop && !open;
   return (
     <>
       {open && (
@@ -36,6 +45,8 @@ export const Sidebar = ({ open, onClose }) => {
       )}
       <aside
         data-testid="sidebar"
+        aria-hidden={hidden || undefined}
+        inert={hidden ? '' : undefined}
         className={`fixed inset-y-0 left-0 z-40 flex w-64 flex-col border-r border-line bg-white px-4 py-6 transition-transform duration-200 lg:static lg:translate-x-0 ${
           open ? 'translate-x-0' : '-translate-x-full'
         }`}
