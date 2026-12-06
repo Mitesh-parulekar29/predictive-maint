@@ -60,7 +60,7 @@ export default function App() {
           <Route element={<ProtectedRoute />}>
             <Route element={<MainLayout />}>
               <Route path="/dashboard" element={<Dashboard />} />
-              <Route path="/predict" element={<PredictFailure />} />
+              <Route path="/predict-failure" element={<PredictFailure />} />
               <Route path="/history" element={<MachineHistory />} />
               <Route path="/reports" element={<Reports />} />
               <Route path="/settings" element={<Settings />} />

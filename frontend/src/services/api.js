@@ -45,6 +45,11 @@ api.interceptors.response.use(
   async (error) => {
     const original = error.config;
     const skip = !original || original._retry || NO_REFRESH.some((p) => original.url?.includes(p));
+    if (error.response?.status === 403 && error.response.data?.error === 'Account is not active' && !skip) {
+      setAccessToken(null);
+      authFailureHandler();
+      return Promise.reject(error);
+    }
     if (error.response?.status !== 401 || skip) {
       return Promise.reject(error);
     }

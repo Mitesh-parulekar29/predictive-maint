@@ -1,28 +1,47 @@
 # PRD: Maintenance (AI Predictive Maintenance frontend)
 
 ## Original problem statement
-React + Vite + Tailwind + Recharts + Lucide + Axios + React Router frontend for "Maintenance", an AI predictive maintenance web app for small and medium manufacturers. The backend is a separate Flask API (the user uploaded it); do not build backend code and do not fake data. It includes the auth flow with an in-memory access token, an httpOnly refresh cookie and a 401 refresh interceptor, a °C/K UnitContext, these pages: Login, Register, Dashboard, Predict Failure, Machine History, Reports, Settings, plus alerts (toast and bell) and a floating assistant with guided analysis. Work is delivered in 8 phases, and I stop after each one for approval. (The full original prompt is in the chat history.)
+A React + Vite + Tailwind + Recharts + Lucide + Axios + React Router frontend for "Maintenance", an AI predictive maintenance web app for small and medium manufacturers. The backend is a separate Flask API that the user uploaded. Do not build backend code and do not fake data. The brief covers:
+- An auth flow with the access token in memory, a refresh token in an httpOnly cookie, and an interceptor that refreshes on 401
+- A °C/K UnitContext
+- Pages: Login, Register, Dashboard, Predict Failure, Machine History, Reports, Settings
+- AlertToast and AlertBell
+- A FloatingAssistant with guided analysis
+
+The full original prompt is in the chat history.
 
 ## User choices
 - Add machine: dialog on the Dashboard
-- Admin approvals: separate Users page (admin only)
-- Preview data: the user's uploaded Flask backend, running unchanged
+- Admin approvals: a separate Users page (admin only)
+- Preview: runs the user's uploaded Flask backend unchanged
+- Then: "Do all phases" (3–8)
+
+## Assumptions (the user didn't answer the contract questions)
+- The prediction form and the guided assistant use the API's real 16 inputs, not the brief's 6 AI4I fields
+- The API uses Celsius, so K input is converted to °C before sending
+- Auto-refresh "Off" is stored in localStorage, since the API only accepts 5–3600 s
+- Reports show the API's averages: temperature, operational hours, vibration
+- The API doesn't publish training ranges, so a field shows its range only after a prediction flags it
 
 ## Architecture
-- /app/frontend: Vite (port 3000; `yarn start`), Tailwind v3 tokens, with Vite proxying /predict to the backend
-- /app/backend: the user's Flask app (app/, run.py, trained_models), served through a2wsgi in server.py on 8001, with MongoDB db `predictx` on the local mongo
-- .env has VITE_API_URL=http://localhost:5001 (user local); .env.local sets the preview URL
+- /app/frontend: Vite on port 3000 (`yarn start`). The Vite proxy forwards `^/predict$` to the backend. The page route is /predict-failure, so it doesn't collide with the API path.
+- /app/backend: the user's Flask app, served through a2wsgi in server.py on port 8001. MongoDB database `predictx`.
 
 ## Implemented
-- 2026-12-06: Phase 1 + 2. Layout (sidebar/drawer, header with unit toggle and avatar menu), routing, protected/admin routes, AuthContext, axios interceptor, Login/Register against the real API, unit saved via PUT /api/settings, placeholder empty-state pages, Users page (admin only)
-
-## Open contract questions (blocking Phase 3+)
-- /predict expects 16 fields (Machine_Type from 33 types, Temperature_C, Vibration, etc.), not the 6 AI4I fields in the brief
-- The API uses Celsius, not Kelvin
-- dashboard_refresh accepts 5–3600 s, so there is no "Off" value
-- Reports have no avg tool wear; weekly_volume/results_by_category shapes come from report_service.py
+- 2026-12-06: Phases 1+2 (layout, auth, routing)
+- 2026-12-06: Phases 3–8:
+  - Predict Failure with its result panel
+  - Dashboard with stats, donut chart, recent activity, Add machine dialog and auto-refresh
+  - History with filters, sorting, pagination, CSV export and a details modal
+  - Reports with KPIs, chart, bars, averages and CSV/PDF download
+  - Settings: profile, notification toggles, unit, auto-refresh
+  - Users page: approve, disable, enable, change role, with confirmations
+  - Alerts: polling, toasts and a bell with acknowledge/resolve
+  - Rule-based assistant with 16-question guided analysis
+  - 404 page, error banners, mobile drawer
 
 ## Backlog
-- P0: Phase 3 Predict Failure (after contract answers), Phase 4 Dashboard + Add machine dialog
-- P1: Phase 5 History, Phase 6 Reports/Settings/Users/Alerts
-- P2: Phase 7 Assistant, Phase 8 polish
+- P1: Confirm the input contract (6 vs 16 fields) and adjust the form and assistant
+- P1: Machine list with edit/delete (the API supports it; there's no UI yet)
+- P2: Partial machine-ID search (the backend does an exact match), dashboard activity rows that link to details, an error boundary, guarding against out-of-order list responses
+- Backend (user's code): scope data per user, revoke tokens on logout, a training-range endpoint, include unit and vibration in exports

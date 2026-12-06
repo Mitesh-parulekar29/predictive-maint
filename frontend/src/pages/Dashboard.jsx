@@ -100,7 +100,7 @@ export default function Dashboard() {
             <HealthChart counts={data.health_counts} />
             <RecentActivity items={data.recent_activity || []} machineNames={machineNames} />
           </div>
-          <Link to="/predict" className="inline-flex text-sm font-semibold text-brand-600 hover:text-brand-700" data-testid="dashboard-predict-link">
+          <Link to="/predict-failure" className="inline-flex text-sm font-semibold text-brand-600 hover:text-brand-700" data-testid="dashboard-predict-link">
             Predict Failure →
           </Link>
         </>

@@ -60,7 +60,7 @@ export const formatFieldValue = (key, value, unit) => {
   if (!field) return String(value);
   const shown = field.kind === 'temp' ? round(toDisplayTemp(value, unit), 2) : Number(value);
   const u = fieldUnit(field, unit);
-  return `${shown.toLocaleString(undefined, { maximumFractionDigits: 2 })}${u ? ` ${u}` : ''}`;
+  return `${shown.toLocaleString(undefined, { maximumFractionDigits: 2, useGrouping: key !== 'Installation_Year' })}${u ? ` ${u}` : ''}`;
 };
 
 export const validateNumber = (field, raw, unit) => {

@@ -65,7 +65,7 @@ const useTempUnitSync = (unit, setValues) => {
   }, [unit, setValues]);
 };
 
-export const PredictionForm = ({ machines, unit, knownRanges, loading, apiErrors, onSubmit }) => {
+export const PredictionForm = ({ machines, unit, knownRanges, loading, apiErrors, onSubmit, onDirty }) => {
   const [machineId, setMachineId] = useState('');
   const [machineType, setMachineType] = useState('');
   const [supervision, setSupervision] = useState('true');
@@ -74,9 +74,13 @@ export const PredictionForm = ({ machines, unit, knownRanges, loading, apiErrors
   const [showOptional, setShowOptional] = useState(false);
   useTempUnitSync(unit, setValues);
 
-  const onChange = (key, v) => setValues((s) => ({ ...s, [key]: v }));
+  const onChange = (key, v) => {
+    onDirty();
+    setValues((s) => ({ ...s, [key]: v }));
+  };
 
   const onMachineId = (v) => {
+    onDirty();
     setMachineId(v);
     const match = machines.find((m) => m.machine_id === v.trim());
     if (match?.machine_type) setMachineType(match.machine_type);
@@ -121,13 +125,13 @@ export const PredictionForm = ({ machines, unit, knownRanges, loading, apiErrors
               ))}
             </datalist>
           </div>
-          <SelectField id="Machine_Type" label="Machine type" options={typeOptions} value={machineType} onChange={(e) => setMachineType(e.target.value)} error={errors.Machine_Type} />
+          <SelectField id="Machine_Type" label="Machine type" options={typeOptions} value={machineType} onChange={(e) => { onDirty(); setMachineType(e.target.value); }} error={errors.Machine_Type} />
           <SelectField
             id="AI_Supervision"
             label="AI supervision"
             options={[{ value: 'true', label: 'Yes, supervised' }, { value: 'false', label: 'No' }]}
             value={supervision}
-            onChange={(e) => setSupervision(e.target.value)}
+            onChange={(e) => { onDirty(); setSupervision(e.target.value); }}
           />
         </div>
       </Section>

@@ -23,8 +23,8 @@ export function AlertProvider({ children }) {
     try {
       const data = await alertService.listAlerts({ resolved: false, limit: 50 });
       const list = data.alerts || [];
-      if (initialized.current) {
-        const prefs = prefsRef.current || {};
+      if (initialized.current && prefsRef.current) {
+        const prefs = prefsRef.current;
         const fresh = list.filter((a) => !seen.current.has(a.id) && !a.acknowledged);
         const allowed = fresh.filter((a) =>
           a.severity === 'critical' ? prefs.critical_alerts !== false : prefs.warning_alerts !== false

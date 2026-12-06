@@ -30,6 +30,7 @@ export default function PredictFailure() {
 
   const onSubmit = async (payload) => {
     setLoading(true);
+    setResult(null);
     setApiErrors([]);
     setError('');
     try {
@@ -52,7 +53,7 @@ export default function PredictFailure() {
     <PageShell heading="Run a screening" subheading="Enter the machine's current readings to estimate failure risk." testId="predict-page">
       {error && <ErrorBanner message={error} testId="predict-error" />}
       <div className="grid items-start gap-6 xl:grid-cols-[1.25fr_1fr]">
-        <PredictionForm machines={machines} unit={unit} knownRanges={knownRanges} loading={loading} apiErrors={apiErrors} onSubmit={onSubmit} />
+        <PredictionForm machines={machines} unit={unit} knownRanges={knownRanges} loading={loading} apiErrors={apiErrors} onSubmit={onSubmit} onDirty={() => result && setResult(null)} />
         <div className="xl:sticky xl:top-24">
           {result ? (
             <PredictionResult result={result} unit={unit} />

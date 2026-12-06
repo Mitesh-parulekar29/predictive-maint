@@ -5,10 +5,14 @@ import { relativeTime } from '../../utils/format';
 
 const AlertItem = ({ a, onUpdate }) => {
   const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
   const act = async (payload) => {
     setBusy(true);
+    setFailed(false);
     try {
       await onUpdate(a.id, payload);
+    } catch {
+      setFailed(true);
     } finally {
       setBusy(false);
     }
@@ -31,6 +35,7 @@ const AlertItem = ({ a, onUpdate }) => {
             <CheckCheck className="h-3.5 w-3.5" aria-hidden="true" /> Resolve
           </button>
         </div>
+        {failed && <p role="alert" className="mt-1.5 text-xs font-medium text-critical" data-testid={`alert-update-error-${a.id}`}>Could not update this alert. Try again.</p>}
       </div>
     </li>
   );

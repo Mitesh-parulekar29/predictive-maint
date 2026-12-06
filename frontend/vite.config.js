@@ -9,7 +9,7 @@ export default defineConfig({
     allowedHosts: true,
     hmr: { clientPort: 443 },
     proxy: {
-      '/predict': { target: 'http://localhost:8001', changeOrigin: true },
+      '^/predict$': { target: 'http://localhost:8001', changeOrigin: true },
     },
   },
 });

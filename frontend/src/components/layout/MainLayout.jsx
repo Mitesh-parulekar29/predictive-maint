@@ -5,7 +5,7 @@ import { Navbar } from './Navbar';
 
 const TITLES = {
   '/dashboard': 'Dashboard',
-  '/predict': 'Predict Failure',
+  '/predict-failure': 'Predict Failure',
   '/history': 'Machine History',
   '/reports': 'Reports',
   '/settings': 'Settings',
