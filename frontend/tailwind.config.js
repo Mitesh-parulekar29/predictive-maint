@@ -31,8 +31,18 @@ export default {
       },
       keyframes: {
         'fade-up': { from: { opacity: 0, transform: 'translateY(6px)' }, to: { opacity: 1, transform: 'none' } },
+        'toast-in': { from: { opacity: 0, transform: 'translateX(24px)' }, to: { opacity: 1, transform: 'none' } },
+        'bell-pulse': {
+          '0%, 100%': { transform: 'scale(1)' },
+          '30%': { transform: 'scale(1.25) rotate(-12deg)' },
+          '60%': { transform: 'scale(1.1) rotate(8deg)' },
+        },
       },
-      animation: { 'fade-up': 'fade-up 0.35s ease-out both' },
+      animation: {
+        'fade-up': 'fade-up 0.35s ease-out both',
+        'toast-in': 'toast-in 0.28s ease-out both',
+        'bell-pulse': 'bell-pulse 0.7s ease-out 1',
+      },
     },
   },
   plugins: [],

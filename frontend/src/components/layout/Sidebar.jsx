@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { NavLink } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 import { Activity, FileBarChart, History, LayoutDashboard, Settings, Users, X } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 
@@ -52,7 +52,9 @@ export const Sidebar = ({ open, onClose }) => {
         }`}
       >
         <div className="flex items-center justify-between px-2">
-          <Brand />
+          <Link to="/dashboard" onClick={onClose} aria-label="Maintenance home" data-testid="sidebar-brand-link" className="rounded-lg">
+            <Brand />
+          </Link>
           <button
             type="button"
             onClick={onClose}

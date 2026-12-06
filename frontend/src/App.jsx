@@ -2,6 +2,9 @@ import { Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom';
 import { Loader2 } from 'lucide-react';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { UnitProvider } from './context/UnitContext';
+import { AlertProvider } from './context/AlertContext';
+import { AlertToast } from './components/alerts/AlertToast';
+import { FloatingAssistant } from './components/assistant/FloatingAssistant';
 import { MainLayout } from './components/layout/MainLayout';
 import Login from './pages/Login';
 import Register from './pages/Register';
@@ -11,6 +14,7 @@ import MachineHistory from './pages/MachineHistory';
 import Reports from './pages/Reports';
 import Settings from './pages/Settings';
 import Users from './pages/Users';
+import NotFound from './pages/NotFound';
 
 const FullPageLoader = () => (
   <div className="flex h-full items-center justify-center" data-testid="auth-loading">
@@ -23,7 +27,13 @@ const ProtectedRoute = () => {
   const location = useLocation();
   if (status === 'loading') return <FullPageLoader />;
   if (status !== 'authenticated') return <Navigate to="/login" replace state={{ from: location.pathname }} />;
-  return <Outlet />;
+  return (
+    <AlertProvider>
+      <Outlet />
+      <AlertToast />
+      <FloatingAssistant />
+    </AlertProvider>
+  );
 };
 
 const PublicOnlyRoute = () => {
@@ -57,9 +67,10 @@ export default function App() {
               <Route element={<AdminRoute />}>
                 <Route path="/users" element={<Users />} />
               </Route>
+              <Route path="*" element={<NotFound />} />
             </Route>
           </Route>
-          <Route path="*" element={<Navigate to="/dashboard" replace />} />
+          <Route path="/" element={<Navigate to="/dashboard" replace />} />
         </Routes>
       </UnitProvider>
     </AuthProvider>
