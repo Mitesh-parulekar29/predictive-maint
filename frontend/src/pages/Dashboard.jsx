@@ -18,7 +18,7 @@ import { relativeTime } from '../utils/format';
 const Skeleton = () => (
   <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" data-testid="dashboard-loading">
     {[0, 1, 2, 3].map((i) => (
-      <div key={i} className="card h-[118px] animate-pulse bg-white" />
+      <div key={i} className="card h-[118px] animate-pulse" />
     ))}
   </div>
 );
@@ -79,7 +79,7 @@ export default function Dashboard() {
   );
 
   return (
-    <PageShell heading="Overview" subheading="Machine health across your floor." actions={actions} testId="dashboard-page">
+    <PageShell heading="Plant floor" subheading="Live machine health across your floor." actions={actions} testId="dashboard-page">
       {error && <ErrorBanner message={error} onRetry={load} testId="dashboard-error" />}
       {!data && !error && <Skeleton />}
       {isEmpty && (
@@ -100,8 +100,8 @@ export default function Dashboard() {
             <HealthChart counts={data.health_counts} />
             <RecentActivity items={data.recent_activity || []} machineNames={machineNames} />
           </div>
-          <Link to="/predict-failure" className="inline-flex text-sm font-semibold text-brand-600 hover:text-brand-700" data-testid="dashboard-predict-link">
-            Predict Failure →
+          <Link to="/run-check" className="inline-flex text-sm font-semibold text-brand-600 hover:text-brand-700" data-testid="dashboard-predict-link">
+            Run a check →
           </Link>
         </>
       )}

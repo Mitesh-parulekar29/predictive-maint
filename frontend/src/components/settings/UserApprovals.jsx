@@ -19,7 +19,7 @@ const TABS = [
 const STATUS_STYLE = {
   active: 'bg-healthy-soft text-healthy',
   pending: 'bg-risk-soft text-risk',
-  disabled: 'bg-slate-100 text-ink-soft',
+  disabled: 'bg-surface-2 text-ink-soft',
 };
 
 const UserStatus = ({ status }) => (
@@ -44,7 +44,7 @@ const Row = ({ u, isSelf, busy, onAction }) => (
         title={u.status === 'pending' ? 'Approve the account before changing its role' : undefined}
         onChange={(e) => onAction('role', u, e.target.value)}
         data-testid={`role-select-${u.username}`}
-        className="rounded-lg border border-line bg-white px-2.5 py-1.5 text-sm capitalize disabled:cursor-not-allowed disabled:opacity-60"
+        className="rounded-lg border border-line bg-surface px-2.5 py-1.5 text-sm capitalize disabled:cursor-not-allowed disabled:opacity-60"
       >
         <option value="operator">Operator</option>
         <option value="admin">Admin</option>
@@ -116,7 +116,7 @@ export const UserApprovals = () => {
       <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter users by status">
         {TABS.map((t) => (
           <button key={t.value} type="button" role="tab" aria-selected={tab === t.value} onClick={() => setTab(t.value)} data-testid={`users-tab-${t.label.toLowerCase()}`}
-            className={`rounded-full px-4 py-1.5 text-sm font-semibold transition-colors duration-150 ${tab === t.value ? 'bg-brand-500 text-white' : 'bg-white text-ink-soft border border-line hover:border-brand-200'}`}>
+            className={`rounded-full px-4 py-1.5 text-sm font-semibold transition-colors duration-150 ${tab === t.value ? 'bg-brand-500 text-white' : 'bg-surface text-ink-soft border border-line hover:border-brand-200'}`}>
             {t.label}
           </button>
         ))}

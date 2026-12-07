@@ -9,7 +9,7 @@ export const Bubble = ({ m }) => (
   <div className={`flex ${m.from === 'user' ? 'justify-end' : 'justify-start'}`}>
     <div
       className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${
-        m.from === 'user' ? 'rounded-br-md bg-brand-500 text-white' : m.error ? 'rounded-bl-md bg-critical-soft text-critical' : 'rounded-bl-md bg-canvas text-ink'
+        m.from === 'user' ? 'rounded-br-md bg-brand-500 text-white' : m.error ? 'rounded-bl-md bg-critical-soft text-critical' : 'rounded-bl-md bg-surface-2 text-ink'
       }`}
     >
       {m.meta && <p className="mb-1 text-[11px] font-bold uppercase tracking-wider text-brand-600" data-testid="assistant-question-progress">{m.meta}</p>}
@@ -19,7 +19,7 @@ export const Bubble = ({ m }) => (
 );
 
 export const ResultBubble = ({ r }) => (
-  <div className="rounded-2xl rounded-bl-md border border-brand-100 bg-white p-3.5 text-sm" data-testid="assistant-result">
+  <div className="rounded-2xl rounded-bl-md border border-brand-100 bg-surface p-3.5 text-sm" data-testid="assistant-result">
     <p className="text-[11px] font-bold uppercase tracking-wider text-brand-600">Model prediction · from the API</p>
     <div className="mt-2 flex items-center justify-between gap-2">
       <span className="font-mono text-xs">{r.machine_id}</span>
@@ -34,7 +34,7 @@ export const ResultBubble = ({ r }) => (
 );
 
 export const SummaryCard = ({ answers, onEdit, onConfirm, onCancel, running }) => (
-  <div className="rounded-2xl border border-line bg-white p-3.5" data-testid="assistant-summary">
+  <div className="rounded-2xl border border-line bg-surface p-3.5" data-testid="assistant-summary">
     <p className="text-sm font-bold">Check your answers</p>
     <ul className="mt-2 divide-y divide-line text-sm">
       {STEPS.map((s) => (

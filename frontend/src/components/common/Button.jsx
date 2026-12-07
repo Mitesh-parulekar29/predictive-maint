@@ -2,7 +2,7 @@ import { Loader2 } from 'lucide-react';
 
 const VARIANTS = {
   primary: 'bg-brand-500 text-white hover:bg-brand-600 active:bg-brand-700 shadow-sm',
-  secondary: 'bg-white text-ink border border-line hover:bg-brand-50 hover:border-brand-200',
+  secondary: 'bg-surface text-ink border border-line hover:bg-brand-50 hover:border-brand-200',
   ghost: 'text-ink-soft hover:bg-brand-50 hover:text-brand-600',
   danger: 'bg-critical text-white hover:bg-red-700',
 };

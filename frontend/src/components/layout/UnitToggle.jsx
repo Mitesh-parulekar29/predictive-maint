@@ -26,7 +26,7 @@ export const UnitToggle = () => {
           onClick={() => unit !== o.value && setUnit(o.value).catch(() => {})}
           data-testid={`unit-toggle-${o.value}`}
           className={`min-w-[38px] rounded-full px-2.5 py-1 text-xs font-bold transition-colors duration-150 disabled:cursor-not-allowed ${
-            unit === o.value ? 'bg-white text-brand-600 shadow-sm' : 'text-ink-soft hover:text-ink'
+            unit === o.value ? 'bg-surface text-brand-600 shadow-sm' : 'text-ink-soft hover:text-ink'
           }`}
         >
           {o.label}

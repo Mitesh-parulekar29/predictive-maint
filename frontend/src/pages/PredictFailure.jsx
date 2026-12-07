@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Activity } from 'lucide-react';
 import { PageShell } from '../components/common/PageShell';
 import { EmptyState } from '../components/common/EmptyState';
@@ -14,6 +15,7 @@ import { getErrorMessage } from '../services/api';
 
 export default function PredictFailure() {
   const { unit } = useUnits();
+  const [params] = useSearchParams();
   const { refreshAlerts } = useAlerts();
   const [machines, setMachines] = useState([]);
   const [result, setResult] = useState(null);
@@ -50,10 +52,10 @@ export default function PredictFailure() {
   };
 
   return (
-    <PageShell heading="Run a screening" subheading="Enter the machine's current readings to estimate failure risk." testId="predict-page">
+    <PageShell heading="Run a check" subheading="Enter the machine's current readings to estimate failure risk." testId="predict-page">
       {error && <ErrorBanner message={error} testId="predict-error" />}
       <div className="grid items-start gap-6 xl:grid-cols-[1.25fr_1fr]">
-        <PredictionForm machines={machines} unit={unit} knownRanges={knownRanges} loading={loading} apiErrors={apiErrors} onSubmit={onSubmit} onDirty={() => result && setResult(null)} />
+        <PredictionForm initialMachineId={params.get('machine') || ''} machines={machines} unit={unit} knownRanges={knownRanges} loading={loading} apiErrors={apiErrors} onSubmit={onSubmit} onDirty={() => result && setResult(null)} />
         <div className="xl:sticky xl:top-24">
           {result ? (
             <PredictionResult result={result} unit={unit} />
@@ -62,7 +64,7 @@ export default function PredictFailure() {
               <EmptyState
                 icon={Activity}
                 title="No result yet"
-                description="Fill in the readings and select Predict Failure. The result, the inputs that raised the score and range checks will show here."
+                description="Fill in the readings and select Predict Failure. The result, the inputs that raised the score and range checks show here."
                 testId="predict-result-empty"
               />
               <div className="px-6 sm:px-10">

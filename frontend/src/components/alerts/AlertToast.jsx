@@ -16,7 +16,7 @@ const Toast = ({ t, onDismiss }) => {
     <div
       role={critical ? 'alert' : 'status'}
       data-testid={`alert-toast-${t.id}`}
-      className="pointer-events-auto relative flex w-[min(92vw,360px)] animate-toast-in gap-3 overflow-hidden rounded-card border border-line bg-white py-3.5 pl-5 pr-3 shadow-pop"
+      className="pointer-events-auto relative flex w-[min(92vw,360px)] animate-toast-in gap-3 overflow-hidden rounded-card border border-line bg-surface py-3.5 pl-5 pr-3 shadow-pop"
     >
       <span className={`absolute inset-y-0 left-0 w-1 ${critical ? 'bg-critical' : 'bg-risk'}`} aria-hidden="true" />
       <Icon className={`mt-0.5 h-5 w-5 shrink-0 ${critical ? 'text-critical' : 'text-risk'}`} aria-hidden="true" />

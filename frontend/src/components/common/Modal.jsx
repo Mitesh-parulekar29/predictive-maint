@@ -43,14 +43,14 @@ export const Modal = ({ open, onClose, title, description, children, footer, siz
 
   return (
     <div className="fixed inset-0 z-[60] flex items-end justify-center p-0 sm:items-center sm:p-6">
-      <div className="absolute inset-0 bg-ink/40 backdrop-blur-sm" onClick={onClose} aria-hidden="true" />
+      <div className="absolute inset-0 bg-black/50" onClick={onClose} aria-hidden="true" />
       <div
         ref={ref}
         role="dialog"
         aria-modal="true"
         aria-labelledby={`${testId}-title`}
         data-testid={testId}
-        className={`relative flex max-h-[92vh] w-full ${SIZES[size]} animate-fade-up flex-col rounded-t-card bg-white shadow-pop sm:rounded-card`}
+        className={`relative flex max-h-[92vh] w-full ${SIZES[size]} animate-fade-up flex-col rounded-t-card border border-line bg-surface shadow-pop sm:rounded-card`}
       >
         <div className="flex items-start justify-between gap-4 border-b border-line px-6 py-5">
           <div>
@@ -62,7 +62,7 @@ export const Modal = ({ open, onClose, title, description, children, footer, siz
             onClick={onClose}
             aria-label="Close dialog"
             data-testid={`${testId}-close-btn`}
-            className="rounded-lg p-1.5 text-ink-soft hover:bg-canvas hover:text-ink"
+            className="rounded-lg p-1.5 text-ink-soft hover:bg-surface-2 hover:text-ink"
           >
             <X className="h-5 w-5" />
           </button>

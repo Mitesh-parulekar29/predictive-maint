@@ -65,14 +65,19 @@ const useTempUnitSync = (unit, setValues) => {
   }, [unit, setValues]);
 };
 
-export const PredictionForm = ({ machines, unit, knownRanges, loading, apiErrors, onSubmit, onDirty }) => {
-  const [machineId, setMachineId] = useState('');
+export const PredictionForm = ({ initialMachineId = '', machines, unit, knownRanges, loading, apiErrors, onSubmit, onDirty }) => {
+  const [machineId, setMachineId] = useState(initialMachineId);
   const [machineType, setMachineType] = useState('');
   const [supervision, setSupervision] = useState('true');
   const [values, setValues] = useState(emptyValues);
   const [errors, setErrors] = useState({});
   const [showOptional, setShowOptional] = useState(false);
   useTempUnitSync(unit, setValues);
+
+  useEffect(() => {
+    const match = machines.find((m) => m.machine_id === initialMachineId);
+    if (match?.machine_type) setMachineType((t) => t || match.machine_type);
+  }, [machines, initialMachineId]);
 
   const onChange = (key, v) => {
     onDirty();

@@ -39,7 +39,7 @@ export default function Login() {
     setLoading(true);
     try {
       await login(form.username.trim(), form.password);
-      navigate(location.state?.from || '/dashboard', { replace: true });
+      navigate(location.state?.from || '/floor', { replace: true });
     } catch (err) {
       setError(loginError(err));
     } finally {

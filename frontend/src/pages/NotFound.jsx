@@ -8,8 +8,8 @@ export default function NotFound() {
       <EmptyState
         icon={Compass}
         title="Page not found"
-        description="This address doesn't match any page in Maintenance."
-        action={<Link to="/dashboard" className="text-sm font-semibold text-brand-600 hover:text-brand-700" data-testid="not-found-home-link">Go to Dashboard</Link>}
+        description="This address doesn't match any page in PredictX."
+        action={<Link to="/floor" className="text-sm font-semibold text-brand-600 hover:text-brand-700" data-testid="not-found-home-link">Go to Plant floor</Link>}
       />
     </div>
   );

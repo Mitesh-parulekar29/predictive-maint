@@ -10,10 +10,10 @@ export const WeeklyVolumeChart = ({ weeks }) => {
       <div className="mt-6 h-64">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={data} margin={{ left: -18, right: 8 }}>
-            <CartesianGrid vertical={false} stroke="#E7E5F0" />
-            <XAxis dataKey="label" tickLine={false} axisLine={false} tick={{ fontSize: 12, fill: '#8F8BA6' }} />
-            <YAxis allowDecimals={false} tickLine={false} axisLine={false} tick={{ fontSize: 12, fill: '#8F8BA6' }} />
-            <Tooltip cursor={{ fill: '#F3F0FF' }} formatter={(v) => [v, 'Predictions']} labelFormatter={(l, p) => (p?.[0] ? `${p[0].payload.week_start} → ${p[0].payload.week_end}` : l)} />
+            <CartesianGrid vertical={false} stroke="rgb(var(--line))" />
+            <XAxis dataKey="label" tickLine={false} axisLine={false} tick={{ fontSize: 12, fill: 'rgb(var(--ink-faint))' }} />
+            <YAxis allowDecimals={false} tickLine={false} axisLine={false} tick={{ fontSize: 12, fill: 'rgb(var(--ink-faint))' }} />
+            <Tooltip cursor={{ fill: 'rgb(var(--brand-50))' }} contentStyle={{ background: 'rgb(var(--surface))', border: '1px solid rgb(var(--line))', borderRadius: 8, color: 'rgb(var(--ink))' }} formatter={(v) => [v, 'Predictions']} labelFormatter={(l, p) => (p?.[0] ? `${p[0].payload.week_start} → ${p[0].payload.week_end}` : l)} />
             <Bar dataKey="total" fill="#6D4AFF" radius={[6, 6, 0, 0]} maxBarSize={48} isAnimationActive={false} />
           </BarChart>
         </ResponsiveContainer>

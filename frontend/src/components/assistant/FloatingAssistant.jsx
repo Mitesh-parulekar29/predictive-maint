@@ -25,7 +25,7 @@ export const FloatingAssistant = () => {
         aria-label={state === 'open' ? 'Minimize assistant' : 'Open assistant'}
         aria-expanded={state === 'open'}
         data-testid="assistant-fab"
-        className="fixed bottom-6 right-4 z-[55] flex h-14 w-14 items-center justify-center rounded-full bg-brand-500 text-white shadow-pop transition-[background-color,transform] duration-150 hover:scale-105 hover:bg-brand-600 sm:right-6"
+        className="fixed bottom-20 right-4 z-[55] flex h-14 w-14 items-center justify-center rounded-full bg-brand-500 text-white shadow-pop transition-[background-color,transform] duration-150 hover:scale-105 hover:bg-brand-600 sm:right-6 lg:bottom-6"
       >
         {state === 'open' ? <X className="h-6 w-6" aria-hidden="true" /> : <Bot className="h-6 w-6" aria-hidden="true" />}
         {state === 'minimized' && <span className="absolute right-0.5 top-0.5 h-3 w-3 rounded-full border-2 border-white bg-healthy" aria-hidden="true" />}

@@ -83,7 +83,7 @@ export default function MachineHistory() {
   );
 
   return (
-    <PageShell heading="Machine History" subheading="Every saved prediction. Select a row for the full details." actions={actions} testId="history-page">
+    <PageShell heading="Check log" subheading="Every saved check. Select a row for the full details." actions={actions} testId="history-page">
       <HistoryFilters filters={filters} onChange={onFilters} />
       {error && <ErrorBanner message={error} onRetry={load} testId="history-error" />}
       {data && rows.length === 0 && (

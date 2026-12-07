@@ -113,8 +113,8 @@ export const ChatWindow = ({ onMinimize, onClose }) => {
   };
 
   return (
-    <section role="dialog" aria-label="Maintenance assistant" data-testid="assistant-window" className="fixed bottom-24 right-4 z-[55] flex h-[min(620px,calc(100vh-8rem))] w-[min(calc(100vw-2rem),400px)] animate-fade-up flex-col overflow-hidden rounded-card border border-line bg-white shadow-pop sm:right-6">
-      <header className="flex items-center justify-between bg-ink px-4 py-3 text-white">
+    <section role="dialog" aria-label="PredictX assistant" data-testid="assistant-window" className="fixed bottom-36 right-4 z-[55] flex h-[min(620px,calc(100dvh-13rem))] lg:bottom-24 lg:h-[min(620px,calc(100dvh-8rem))] w-[min(calc(100vw-2rem),400px)] animate-fade-up flex-col overflow-hidden rounded-card border border-line bg-surface shadow-pop sm:right-6">
+      <header className="flex items-center justify-between bg-console px-4 py-3 text-white">
         <div className="flex items-center gap-2.5">
           <div className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-500"><Bot className="h-4 w-4" aria-hidden="true" /></div>
           <div>

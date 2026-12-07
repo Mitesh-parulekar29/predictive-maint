@@ -3,11 +3,56 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --canvas: 244 243 249;
+    --surface: 255 255 255;
+    --surface-2: 236 234 245;
+    --console: 19 17 31;
+    --line: 227 224 238;
+    --ink: 22 19 42;
+    --ink-soft: 91 87 114;
+    --ink-faint: 120 114 145;
+    --brand-50: 243 240 255;
+    --brand-100: 232 226 255;
+    --brand-200: 210 198 255;
+    --brand-600: 91 54 240;
+    --brand-700: 61 31 184;
+    --healthy: 22 163 74;
+    --healthy-soft: 232 247 238;
+    --risk: 217 119 6;
+    --risk-soft: 254 243 226;
+    --critical: 220 38 38;
+    --critical-soft: 253 236 236;
+    color-scheme: light;
+  }
+  .dark {
+    --canvas: 11 10 18;
+    --surface: 19 17 31;
+    --surface-2: 27 23 44;
+    --console: 27 23 44;
+    --line: 40 35 66;
+    --ink: 244 243 249;
+    --ink-soft: 157 152 186;
+    --ink-faint: 120 114 150;
+    --brand-50: 33 25 66;
+    --brand-100: 45 33 92;
+    --brand-200: 72 54 150;
+    --brand-600: 160 136 255;
+    --brand-700: 196 181 255;
+    --healthy: 34 197 94;
+    --healthy-soft: 10 38 18;
+    --risk: 245 158 11;
+    --risk-soft: 43 24 5;
+    --critical: 248 113 113;
+    --critical-soft: 42 16 16;
+    color-scheme: dark;
+  }
   html, body, #root { height: 100%; }
   body {
     @apply bg-canvas text-ink font-sans antialiased;
+    transition: background-color 150ms ease, color 150ms ease;
   }
-  ::selection { background: #D2C6FF; color: #1B1830; }
+  ::selection { background: rgb(var(--brand-200)); color: rgb(var(--ink)); }
   :focus-visible {
     outline: 2px solid #6D4AFF;
     outline-offset: 2px;
@@ -17,13 +62,13 @@
 
 @layer components {
   .card {
-    @apply bg-white rounded-card border border-line shadow-card;
+    @apply bg-surface rounded-card border border-line shadow-card;
   }
   .field-label {
     @apply block text-sm font-semibold text-ink mb-1.5;
   }
   .field-input {
-    @apply w-full rounded-lg border border-line bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-faint
+    @apply w-full rounded-lg border border-line bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-faint
       transition-colors duration-150 focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-100;
   }
   .field-input-error {
@@ -31,6 +76,21 @@
   }
   .field-error {
     @apply mt-1.5 text-xs font-medium text-critical;
+  }
+  .readout {
+    @apply font-mono tabular-nums;
+  }
+  .led {
+    @apply inline-block h-2 w-2 shrink-0 rounded-full;
+  }
+  .dark .led {
+    box-shadow: 0 0 8px 1px currentColor;
+  }
+  .console-grid {
+    background-image:
+      linear-gradient(rgb(var(--line) / 0.35) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(var(--line) / 0.35) 1px, transparent 1px);
+    background-size: 32px 32px;
   }
 }
 

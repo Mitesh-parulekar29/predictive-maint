@@ -10,6 +10,7 @@ export default defineConfig({
     hmr: { clientPort: 443 },
     proxy: {
       '^/predict$': { target: 'http://localhost:8001', changeOrigin: true },
+      '/local-api': { target: 'http://localhost:8002', changeOrigin: true, rewrite: (p) => p.replace(/^\/local-api/, '') },
     },
   },
 });

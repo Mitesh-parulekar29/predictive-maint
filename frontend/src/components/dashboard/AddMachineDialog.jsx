@@ -1,25 +1,29 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Modal } from '../common/Modal';
 import { Button } from '../common/Button';
 import { FormField } from '../common/FormField';
 import { SelectField } from '../common/SelectField';
 import { ErrorBanner } from '../common/ErrorBanner';
 import { MACHINE_TYPES, typeLabel } from '../../utils/predictionFields';
-import { createMachine } from '../../services/dashboardService';
+import { createMachine, updateMachine } from '../../services/dashboardService';
 import { getErrorMessage } from '../../services/api';
 
 const EMPTY = { machine_id: '', name: '', machine_type: '' };
 
-export const AddMachineDialog = ({ open, onClose, onCreated }) => {
+export const AddMachineDialog = ({ open, onClose, onCreated, machine = null }) => {
+  const editing = Boolean(machine);
   const [form, setForm] = useState(EMPTY);
   const [errors, setErrors] = useState({});
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
+  useEffect(() => {
+    if (open) setForm(machine ? { machine_id: machine.machine_id, name: machine.name || '', machine_type: machine.machine_type || '' } : EMPTY);
+  }, [open, machine]);
+
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
 
   const close = () => {
-    setForm(EMPTY);
     setErrors({});
     setError('');
     onClose();
@@ -36,13 +40,16 @@ export const AddMachineDialog = ({ open, onClose, onCreated }) => {
     if (Object.keys(errs).length) return;
     setLoading(true);
     try {
-      const machine = await createMachine({ machine_id: form.machine_id.trim(), name: form.name.trim(), machine_type: form.machine_type });
-      onCreated(machine);
+      const payload = { name: form.name.trim(), machine_type: form.machine_type };
+      const saved = editing
+        ? await updateMachine(machine.machine_id, payload)
+        : await createMachine({ ...payload, machine_id: form.machine_id.trim() });
+      onCreated(saved);
       close();
     } catch (err) {
       const data = err?.response?.data;
       if (data?.errors) setErrors(data.errors);
-      else setError(getErrorMessage(err, 'Could not add the machine.'));
+      else setError(getErrorMessage(err, editing ? 'Could not save the machine.' : 'Could not add the machine.'));
     } finally {
       setLoading(false);
     }
@@ -54,19 +61,19 @@ export const AddMachineDialog = ({ open, onClose, onCreated }) => {
     <Modal
       open={open}
       onClose={close}
-      title="Add machine"
-      description="Register a machine so its screenings show by name."
+      title={editing ? 'Edit machine' : 'Add machine'}
+      description={editing ? 'Rename the machine or correct its type.' : 'Register a machine so its checks show by name.'}
       testId="add-machine-dialog"
       footer={
         <>
           <Button variant="secondary" onClick={close} data-testid="add-machine-cancel-btn">Cancel</Button>
-          <Button type="submit" form="add-machine-form" loading={loading} data-testid="add-machine-submit-btn">Add machine</Button>
+          <Button type="submit" form="add-machine-form" loading={loading} data-testid="add-machine-submit-btn">{editing ? 'Save machine' : 'Add machine'}</Button>
         </>
       }
     >
       <form id="add-machine-form" onSubmit={submit} noValidate className="space-y-4">
         {error && <ErrorBanner message={error} testId="add-machine-error" />}
-        <FormField id="machine_id" label="Machine ID" placeholder="e.g. M-104" className="[&_input]:font-mono" value={form.machine_id} onChange={set('machine_id')} error={errors.machine_id} />
+        <FormField id="machine_id" label="Machine ID" placeholder="e.g. M-104" className="[&_input]:font-mono" value={form.machine_id} onChange={set('machine_id')} error={errors.machine_id} readOnly={editing} disabled={editing} helper={editing ? 'The ID links this machine to its saved checks and cannot be changed here.' : undefined} />
         <FormField id="name" label="Machine name" placeholder="e.g. Line 1 Mixer" value={form.name} onChange={set('name')} error={errors.name} />
         <SelectField id="machine_type" label="Machine type" options={typeOptions} value={form.machine_type} onChange={set('machine_type')} error={errors.machine_type} />
       </form>

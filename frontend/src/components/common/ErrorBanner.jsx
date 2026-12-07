@@ -15,7 +15,7 @@ export const ErrorBanner = ({ message, onRetry, testId = 'error-banner' }) => (
         type="button"
         onClick={onRetry}
         data-testid={`${testId}-retry-btn`}
-        className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 font-semibold hover:bg-white/60"
+        className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 font-semibold hover:bg-surface/60"
       >
         <RotateCw className="h-3.5 w-3.5" aria-hidden="true" /> Retry
       </button>

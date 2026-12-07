@@ -49,7 +49,7 @@ export const UserMenu = () => {
         {initials(user?.full_name || user?.username)}
       </button>
       {open && (
-        <div role="menu" data-testid="avatar-menu" className="absolute right-0 top-11 z-50 w-56 animate-fade-up rounded-card border border-line bg-white p-1.5 shadow-pop">
+        <div role="menu" data-testid="avatar-menu" className="absolute right-0 top-11 z-50 w-56 animate-fade-up rounded-card border border-line bg-surface p-1.5 shadow-pop">
           <div className="border-b border-line px-3 pb-2.5 pt-1.5">
             <p className="truncate text-sm font-bold text-ink" data-testid="avatar-menu-name">{user?.full_name}</p>
             <p className="truncate text-xs capitalize text-ink-faint" data-testid="avatar-menu-role">{user?.role}</p>

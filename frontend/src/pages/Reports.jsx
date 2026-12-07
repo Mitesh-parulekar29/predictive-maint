@@ -32,7 +32,7 @@ const DownloadMenu = ({ onDownload, busy }) => {
         Download Report <ChevronDown className="h-4 w-4" aria-hidden="true" />
       </Button>
       {open && (
-        <div role="menu" className="absolute right-0 top-12 z-30 w-44 animate-fade-up rounded-card border border-line bg-white p-1.5 shadow-pop">
+        <div role="menu" className="absolute right-0 top-12 z-30 w-44 animate-fade-up rounded-card border border-line bg-surface p-1.5 shadow-pop">
           <button role="menuitem" type="button" className={item} onClick={() => pick('csv')} data-testid="download-csv-btn"><FileSpreadsheet className="h-4 w-4 text-healthy" /> CSV</button>
           <button role="menuitem" type="button" className={item} onClick={() => pick('pdf')} data-testid="download-pdf-btn"><FileText className="h-4 w-4 text-critical" /> PDF</button>
         </div>

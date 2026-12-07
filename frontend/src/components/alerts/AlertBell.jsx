@@ -81,7 +81,7 @@ export const AlertBell = () => {
         )}
       </button>
       {open && (
-        <div data-testid="alert-dropdown" className="absolute right-0 top-11 z-50 w-[min(92vw,360px)] animate-fade-up overflow-hidden rounded-card border border-line bg-white shadow-pop">
+        <div data-testid="alert-dropdown" className="absolute right-0 top-11 z-50 w-[min(92vw,360px)] animate-fade-up overflow-hidden rounded-card border border-line bg-surface shadow-pop">
           <div className="flex items-center justify-between border-b border-line px-4 py-3">
             <p className="text-sm font-bold">Open alerts</p>
             <span className="text-xs text-ink-faint">{unreadCount} unread</span>

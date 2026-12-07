@@ -1,0 +1,118 @@
+{
+  "name": "Maintenance Operations Control",
+  "description": "Industrial predictive maintenance and SCADA-style control room for plant floor reliability engineers and operators across desktop and mobile",
+  "build_now": "Deliver an authentic plant floor control-room console with responsive Light and Dark themes (via .dark on root), live telemetry indicators, 7-day machine health matrices, fast 16-field check runner, alert triage, log exports, and admin user controls.",
+  "tokens": {
+    "colors": {
+      "primary": "#5B36F0",
+      "on-primary": "#ffffff",
+      "primary-container": "#F3F0FF",
+      "on-primary-container": "#3D1FB8",
+      "background": "#F4F3F9",
+      "surface": "#ffffff",
+      "surface-container": "#ECEAF5",
+      "on-surface": "#16132A",
+      "on-surface-variant": "#5B5772",
+      "outline": "#787291",
+      "outline-variant": "#E3E0EE",
+      "error": "#DC2626",
+      "on-error": "#ffffff",
+      "error-container": "#FDECEC",
+      "on-error-container": "#991B1B",
+      "success-container": "#E8F7EE",
+      "on-success-container": "#166534",
+      "warning-container": "#FEF3E2",
+      "on-warning-container": "#9A3412",
+      "info-container": "#EFF6FF",
+      "on-info-container": "#1E40AF",
+      "chart-1": "#5B36F0",
+      "chart-2": "#16A34A",
+      "chart-3": "#D97706",
+      "chart-4": "#DC2626",
+      "dark-background": "#0B0A12",
+      "dark-surface": "#13111F",
+      "dark-surface-container": "#1B172C",
+      "dark-outline-variant": "#282342",
+      "dark-on-surface": "#F4F3F9",
+      "dark-on-surface-variant": "#9D98BA"
+    },
+    "typography": {
+      "headline-lg": {"fontFamily": "Plus Jakarta Sans, Inter, sans-serif", "fontSize": "24px", "fontWeight": 600, "lineHeight": 1.25},
+      "headline-md": {"fontFamily": "Plus Jakarta Sans, Inter, sans-serif", "fontSize": "18px", "fontWeight": 600, "lineHeight": 1.35},
+      "body-md": {"fontFamily": "Plus Jakarta Sans, Inter, sans-serif", "fontSize": "14px", "fontWeight": 400, "lineHeight": 1.5},
+      "label-lg": {"fontFamily": "Plus Jakarta Sans, Inter, sans-serif", "fontSize": "14px", "fontWeight": 500, "lineHeight": 1.4},
+      "label-md": {"fontFamily": "Plus Jakarta Sans, Inter, sans-serif", "fontSize": "12px", "fontWeight": 500, "lineHeight": 1.4},
+      "number-lg": {"fontFamily": "JetBrains Mono, ui-monospace, monospace", "fontSize": "28px", "fontWeight": 600, "lineHeight": 1.2, "fontFeature": "tnum"}
+    },
+    "rounded": {"sm": "4px", "md": "8px", "lg": "12px", "full": "9999px"},
+    "spacing": {"base": "4px", "sm": "8px", "md": "16px", "lg": "24px", "xl": "32px", "control": "36px", "row": "44px", "content-max": "1360px"},
+    "components": {
+      "button-primary": {"backgroundColor": "{colors.primary}", "textColor": "{colors.on-primary}", "rounded": "{rounded.md}", "height": "{spacing.control}"},
+      "button-secondary": {"backgroundColor": "{colors.surface}", "textColor": "{colors.on-surface}", "rounded": "{rounded.md}", "height": "{spacing.control}"},
+      "input": {"backgroundColor": "{colors.surface}", "textColor": "{colors.on-surface}", "rounded": "{rounded.md}", "height": "{spacing.control}"},
+      "nav-item-active": {"backgroundColor": "{colors.primary-container}", "textColor": "{colors.on-primary-container}", "rounded": "{rounded.md}"},
+      "table-header": {"backgroundColor": "{colors.surface-container}", "textColor": "{colors.on-surface-variant}", "height": "40px"},
+      "table-row": {"backgroundColor": "{colors.surface}", "textColor": "{colors.on-surface}", "height": "{spacing.row}"},
+      "badge-status": {"backgroundColor": "{colors.success-container}", "textColor": "{colors.on-success-container}", "rounded": "{rounded.full}"}
+    }
+  },
+  "guidelines": {
+    "overview": [
+      "Category: Manufacturing Operations; sub-category: Industrial predictive maintenance & condition monitoring console.",
+      "Users and usage: Reliability engineers, shift leads, and plant floor operators running daily diagnostics, alert triage, and telemetry audits on desktop dual-monitors and rugged handhelds/phones on shop floors.",
+      "What suits it: High-density telemetry cards, instant Light/Dark control-room toggle, tabular numeric telemetry, illuminated status dots, fast keyboard inputs, and responsive desktop sidebar + phone bottom navigation bar.",
+      "Concept: SCADA Control Room & Industrial Telemetry Console. Brand moment: A calibrated machine telemetry HUD with dark graphite glass panels, purple laser pulses, status beacon indicators, and machine asset chips.",
+      "User choices: Control-room style interface, Light and Dark toggle, interactive features, phone and desktop responsive layout, white/dark sidebar with logo + Maintenance, active nav purple pill, purple primary buttons, 12px radius cards with 1px border and soft shadow, status dots (Critical red, At Risk amber, Healthy green), Recharts donut and purple bars, Inter/Plus Jakarta Sans with tabular Mono numbers, toasts top-right, floating assistant bottom-right.",
+      "This design is deliberate: its fonts, colours, flat surfaces, spacing and calm motion take precedence over generic visual defaults."
+    ],
+    "colors": [
+      "Brand primary #5B36F0 (Industrial Violet) derived from digital SCADA instrumentation, paired with high-contrast neutral slate (#16132A text in light mode, #F4F3F9 in dark mode; backgrounds #F4F3F9 light, #0B0A12 deep control-room dark).",
+      "The primary marks the main action, the selected item, links and focus; everything else stays neutral.",
+      "Statuses: Critical (red #DC2626 with light #FDECEC / dark #2A1010 container), At Risk (amber #D97706 with light #FEF3E2 / dark #2B1805 container), Healthy (green #16A34A with light #E8F7EE / dark #0A2612 container), Neutral/Standby (slate #6B7280). Each shows its word beside an illuminated pulsating dot."
+    ],
+    "typography": [
+      "Plus Jakarta Sans / Inter from Google Fonts at 400, 500 and 600 for all UI labels, inputs, and headings: crisp legibility across harsh factory floor lighting. JetBrains Mono for sensor readouts, rotational speeds, torque, vibration, and probabilities.",
+      "Labels 12px in on-surface-variant, the smallest size used. Amounts, counts, times and prices in tabular figures, upright and right-aligned in tables; IDs and codes left-aligned. Sentence case."
+    ],
+    "layout": [
+      "Navigation: On desktop (>=1024px), persistent 260px sidebar (Dashboard, Machines & Week View, Run Check, Alerts, Check Log, Reports, Settings, Admin People) with brand header and operator profile footer. On mobile (<1024px), top telemetry control bar (theme toggle, unit °C/K, alert bell, avatar) and sticky bottom tab navigation (Dashboard, Machines, Check, Alerts, More) with bottom sheet drawer.",
+      "Content up to 1360px with 24px gutters; each page header has its title on the left and its main button on the right; 4px spacing grid, 44px table rows, 16px card padding.",
+      "Breakpoints: desktop from 1024px; tablet 768 to 1023px; phone below 768px with bottom tab bar of up to five destinations, or a sticky main button on customer pages, tables as stacked rows (name, key number, status), 44px touch targets and no sideways scroll."
+    ],
+    "elevation_and_depth": [
+      "Flat: cards and tables have a 1px outline-variant border; one soft shadow only for menus, popovers and dialogs."
+    ],
+    "shapes": [
+      "8px corners on buttons, inputs and cards; 12px on dialogs; fully round for pills and avatars."
+    ],
+    "components": [
+      "States: hover tints the surface, focus shows a 2px primary ring, disabled is dimmed, and a working button shows a spinner.",
+      "Names (people, clients, products, records) show in full and wrap to two lines; IDs, codes, dates, phone numbers and amounts stay on one line in a column wide enough for them.",
+      "Tables: numbers and their header share one right edge; the header row spans the table and stays visible while scrolling; 1px row dividers; most urgent first.",
+      "Status pills fit their word on one line rather than a fixed width.",
+      "Inputs have a visible label above; search fields leave room for their icon; errors sit under the field and keep what was typed.",
+      "Filter bars hold search and up to two controls in one row; other filters sit in a Filters panel with removable chips.",
+      "Key numbers: one bordered row, label above the value, no icon circles or sparklines.",
+      "Charts: bars from zero, one series in the primary, up to six labels, none overlapping.",
+      "Icons from one line-icon set; on work screens, images only from the user, otherwise initials. Motion: 150ms colour and opacity changes on hover and focus; nothing moves on its own.",
+      "Signature: 1. Control-Room Telemetry Status Pill (beveled capsule with glowing multi-state beacon dot and tabular sensor readings). 2. Machine 7-Day Matrix Tile (per-machine day block heat strips showing status color, check count, and peak failure probability). 3. Sensor Readout Gauge Bar (segmented progress indicator in green/amber/red based on tolerance thresholds)."
+    ],
+    "dos_and_donts": [
+      "Do: one primary button per screen; empty states that say what belongs there, with a first action and the concept's small motif; Reset filters when nothing matches; 0 for zero, a dash for unknown; a screen-reader label on icon-only buttons.",
+      "Don't: cream or beige pages, gradients, glass or blur, small uppercase labels above headings, 01/02/03 section numbers, monospace labels, coloured card-edge stripes, cards inside cards, italic or serif numbers, emoji icons."
+    ]
+  },
+  "screens": [
+    "In build order; screen 1 is what the main user sees after signing in.",
+    "1. `/dashboard` Plant Floor Dashboard: shift lead & reliability engineer; answers \"Are our plant floor lines healthy, which machines need intervention, and what happened this shift?\"; 4 stat counters (Total Machines, Healthy, At Risk, Critical), SCADA health donut with live auto-refresh beacon, recent telemetry activity list, and fast Add Machine dialog; main action \"Run New Check\".",
+    "2. `/history` Machines & Per-Machine Week View: floor engineer; answers \"How has each machine performed over the last 7 days and which has recurring thermal/vibration strain?\"; search/filter bar, machine card roster with status LED, expandable 7-day columns (date, worst status, check count, peak failure probability), and probability trend sparkline; main action \"Filter by Risk\".",
+    "3. `/predict-failure` Run a Check: diagnostics operator; answers \"Does current machine telemetry predict imminent failure under operating conditions?\"; 16-parameter telemetry input form grouped into Process, Sensor & Environmental metrics with presets (Milling, Lathe, Pump), real-time risk classification result HUD; main action \"Analyze Telemetry\".",
+    "4. `/alerts` Alerts & Triage: maintenance manager; answers \"Which critical machine alarms are unhandled and who is assigned?\"; triage tab filter (Open, Acknowledged, Resolved), timestamped incident cards with severity dot, threshold exceeded indicator, one-click Acknowledge/Resolve; main action \"Resolve All Critical\".",
+    "5. `/reports` Reliability Reports & Telemetry Log: operations director; answers \"What are plant MTBF, failure rates by category, and weekly diagnostic check volumes?\"; KPI row, weekly checks bar chart, failure category breakdown, sensor averages, and CSV/PDF export; main action \"Export Audit CSV\".",
+    "6. `/settings` and `/users` System Settings & People Admin: system administrator; answers \"Are sensor telemetry units, auto-refresh intervals, and operator permissions properly configured?\"; unit switch (°C vs Kelvin), auto-refresh rate selector, operator account approvals, role toggles (Operator vs Reliability Admin), and session security; main action \"Save Configuration\"."
+  ],
+  "first_run": [
+    "Demo data: 8 machines across lines A-C (CNC Milling Unit 01, Hydraulic Press 04, Turbo Compressor 02, Robotic Welder 07, Lathe Unit 03, Conveyor Drive 05, Extruder 08, Chiller Pump 06) with realistic RPM (1,200 to 2,800), torque (18.5 to 68.2 Nm), temperature (298 K to 342 K), tool wear (0 to 240 min), and 7-day checks; formatted in Indian locale standards (DD/MM/YYYY, commas in thousands, standard 24h shifts).",
+    "The sign-in page shows the brand moment and the form, without sample credentials."
+  ]
+}

@@ -3,7 +3,7 @@ import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts';
 const SLICES = [
   { key: 'healthy', label: 'Healthy', color: '#16A34A' },
   { key: 'at_risk', label: 'At Risk', color: '#6D4AFF' },
-  { key: 'critical', label: 'Critical', color: '#B9B5CC' },
+  { key: 'critical', label: 'Critical', color: 'rgb(var(--ink-faint))' },
 ];
 
 export const HealthChart = ({ counts }) => {
@@ -27,7 +27,7 @@ export const HealthChart = ({ counts }) => {
                     <Cell key={d.key} fill={d.color} />
                   ))}
                 </Pie>
-                <Tooltip formatter={(v, n) => [v, n]} />
+                <Tooltip formatter={(v, n) => [v, n]} contentStyle={{ background: 'rgb(var(--surface))', border: '1px solid rgb(var(--line))', borderRadius: 8 }} itemStyle={{ color: 'rgb(var(--ink))' }} />
               </PieChart>
             </ResponsiveContainer>
             <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">

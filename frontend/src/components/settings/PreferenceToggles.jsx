@@ -49,7 +49,7 @@ export const ApplicationPreferences = () => {
               onClick={() => unit !== o.v && setUnit(o.v).catch(() => {})}
               data-testid={`settings-unit-${o.v}`}
               className={`rounded-lg border px-4 py-2.5 text-sm font-semibold transition-colors duration-150 disabled:cursor-not-allowed ${
-                unit === o.v ? 'border-brand-500 bg-brand-50 text-brand-700' : 'border-line bg-white text-ink-soft hover:border-brand-200'
+                unit === o.v ? 'border-brand-500 bg-brand-50 text-brand-700' : 'border-line bg-surface text-ink-soft hover:border-brand-200'
               }`}
             >
               {o.l}
